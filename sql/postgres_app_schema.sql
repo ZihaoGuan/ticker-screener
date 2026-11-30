@@ -902,3 +902,13 @@ EXCEPTION
     NULL;
 END
 $$;
+
+
+-- Full-universe industry and sector leadership; algorithm versions never mix.
+CREATE TABLE IF NOT EXISTS group_rs_snapshots (
+    session DATE NOT NULL,
+    model_version TEXT NOT NULL,
+    payload JSONB NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY(session, model_version)
+);

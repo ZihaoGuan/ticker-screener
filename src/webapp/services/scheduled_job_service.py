@@ -416,7 +416,7 @@ class ScheduledJobService:
         action_id = str(job.get("action_id") or "")
         if action_id == "reload_postgres_market_data_date":
             return False
-        if action_id == "build_daily_screening_features":
+        if action_id in {"build_daily_screening_features", "build_group_rs"}:
             return True
         if action_id == "run_martin_gap_retest":
             return True

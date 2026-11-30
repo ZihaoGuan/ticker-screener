@@ -57,6 +57,7 @@ const ScannerBoardPage = lazyPage(() => import("./pages/ScannerBoardPage"), "Sca
 const MartinBarWatchlistPage = lazyPage(() => import("./pages/MartinBarWatchlistPage"), "MartinBarWatchlistPage");
 const ScannerTopHitsPage = lazyPage(() => import("./pages/ScannerTopHitsPage"), "ScannerTopHitsPage");
 const ScannerResultPage = lazyPage(() => import("./pages/ScannerResultPage"), "ScannerResultPage");
+const GroupRsPage = lazyPage(() => import("./pages/GroupRsPage"), "GroupRsPage");
 const SectorLeaderboardPage = lazyPage(() => import("./pages/SectorLeaderboardPage"), "SectorLeaderboardPage");
 const RatingsPage = lazyPage(() => import("./pages/RatingsPage"), "RatingsPage");
 const RunsPage = lazyPage(() => import("./pages/RunsPage"), "RunsPage");
@@ -117,6 +118,7 @@ export default function App() {
             path="/scanner/:scannerId"
             element={<ScannerResultPage />}
           />
+          <Route path="/group-rs" element={<AuthenticatedRoute><GroupRsPage /></AuthenticatedRoute>} />
           <Route
             path="/sector-leaderboard"
             element={<SectorLeaderboardPage />}

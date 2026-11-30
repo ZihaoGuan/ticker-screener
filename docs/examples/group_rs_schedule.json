@@ -1,0 +1,10 @@
+{
+  "job_id": "group_rs_daily",
+  "job_label": "Daily Industry / Sector RS",
+  "action_id": "build_group_rs",
+  "cron_expr": "30 20 * * 1-5",
+  "cron_tz": "America/New_York",
+  "enabled": false,
+  "options": {"as_of_date": "{{local_date}}", "market_data_source": "database-first"},
+  "depends_on_job_ids": []
+}

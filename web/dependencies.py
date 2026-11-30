@@ -230,3 +230,9 @@ def require_sync_history(principal: Principal = Depends(require_capability(CAP_S
 
 def require_manage_users(principal: Principal = Depends(require_capability(CAP_MANAGE_USERS))) -> Principal:
     return principal
+
+
+def get_group_rs_service():
+    from src.webapp.repositories.group_rs_repository import GroupRsRepository
+    from src.webapp.services.group_rs_service import GroupRsService
+    return GroupRsService(GroupRsRepository(database_url=config.database_url, artifacts_dir=config.artifacts_dir))

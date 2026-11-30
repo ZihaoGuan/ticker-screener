@@ -61,10 +61,12 @@ from web.dependencies import (
     get_scheduled_job_service,
     get_screener_history_service,
     get_sector_leaderboard_service,
+    get_group_rs_service,
     get_tiger_positions_service,
     get_user_admin_service,
     get_watchlist_service,
     require_member_access,
+    require_authenticated,
     require_manage_exclusions,
     require_manage_users,
     require_run_screeners,
@@ -1077,6 +1079,15 @@ def momentum_etf_portfolios_data(
     _: Principal = Depends(get_current_principal),
 ) -> JSONResponse:
     return JSONResponse(service.get_payload())
+
+
+@router.get("/group-rs", response_class=JSONResponse)
+def group_rs_data(
+    as_of_date: dt.date | None = Query(default=None, alias="asOfDate"),
+    service = Depends(get_group_rs_service),
+    _: Principal = Depends(require_authenticated),
+) -> JSONResponse:
+    return JSONResponse(service.get_payload(as_of_date.isoformat() if as_of_date else None))
 
 
 @router.get("/sector-leaderboard", response_class=JSONResponse)
