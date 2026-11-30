@@ -90,6 +90,8 @@ class GroupRsTests(unittest.TestCase):
         self.assertEqual(saved_tt_members(history,dt.date(2026,11,27),100),(None,None))
         history.list_runs.return_value=[dict(id=2,hit_count=1,result_summary_json={'total_tickers':100})];history.get_run.return_value={'hits':[{'ticker':'A','passed':True}]}
         self.assertEqual(saved_tt_members(history,dt.date(2026,11,27),100),({'A'},2))
+        history.get_run.return_value={'hits':[{'ticker':'A','passed':True},{'ticker':'FAIL','passed':False}]}
+        self.assertEqual(saved_tt_members(history,dt.date(2026,11,27),100),({'A'},2))
         history.get_run.return_value={'hits':[]};self.assertEqual(saved_tt_members(history,dt.date(2026,11,27),100),(None,None))
 
     def test_run_action_command_and_schedule_price_dependency(self):

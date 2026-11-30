@@ -32,9 +32,13 @@ def saved_tt_members(history, day: dt.date, universe_count: int):
         if int(summary.get('total_tickers') or 0) < universe_count * .9:
             continue
         detail = history.get_run(run['id'], include_hits=True, hit_limit=max(universe_count*2, 10000))
-        if detail is None or len(detail.get('hits', [])) != int(run['hit_count']):
+        if detail is None:
             continue
-        return {r['ticker'] for r in detail['hits'] if r.get('passed', True)}, int(run['id'])
+        # History includes failed rows as well as passed hits.
+        passed = [r for r in detail.get('hits', []) if r.get('passed') is True]
+        if len(passed) != int(run['hit_count']):
+            continue
+        return {r['ticker'] for r in passed}, int(run['id'])
     return None, None
 
 
